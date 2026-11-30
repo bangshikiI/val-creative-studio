@@ -246,3 +246,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 /* Larger, zoomed-in layout on big screens */
 @media (min-width:1200px){html{zoom:1.1}}
 @media (min-width:1500px){html{zoom:1.25}}
+
+/* Hide category labels under portfolio cards */
+.meta .mono{display:none}
