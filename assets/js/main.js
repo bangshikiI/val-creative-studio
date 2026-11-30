@@ -13,7 +13,7 @@ const work=[
  ['Motion graphics','Motion piece 01','XWiEPm9EPLo',0],['Motion graphics','Motion piece 02','Esv45N6IzQE',1],['Motion graphics','Motion piece 03','bLp7Qwz8eR4',0],
  ['Video editing','Short-form edit 01','fmFkULFqat8',0],['Video editing','Short-form edit 02','EZnTBaA6dqU',0],['Video editing','Short-form edit 03','77h4y2q8xQk',0],['Video editing','Short-form edit 04','NZsJv9yeFAY',0],
  ['Video editing','Short-form edit 05','QwP_oyRKxi0',0],['Video editing','Short-form edit 06','KgOHxf_aSwM',0],['Video editing','Short-form edit 07','yIirz0F1MrY',0],['Video editing','Long-form edit 01','96_VwNqFW2Q',1],
- ['AI creations','AI story 01','94mpN9eGE4k',0],['AI creations','AI story 02','QKfbH8JgCjM',0],['AI creations','AI story 03','https://drive.google.com/file/d/14HOEehI6fLzQZ8KRyLNbCD24TTs7tTwK/view',0],['AI creations','AI story 04','Q4Pq_EtxulU',0],['AI creations','AI story 05','_sGX9V4R0_Y',0],
+ ['AI creations','AI story 01','94mpN9eGE4k',0],['AI creations','AI story 03','https://drive.google.com/file/d/14HOEehI6fLzQZ8KRyLNbCD24TTs7tTwK/view',0],['AI creations','AI story 04','Q4Pq_EtxulU',0],['AI creations','AI story 05','_sGX9V4R0_Y',0],
  ['Short films','Advocacy film 01','PfX2mbBw8WE',1],['Short films','Advocacy film 02','g4MGa8M-kA0',1]
 ];
 const cats=['All','Video editing','Motion graphics','AI creations','Short films'];
