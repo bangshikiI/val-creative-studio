@@ -131,15 +131,24 @@ document.getElementById('chips').innerHTML=needs.map((n,i)=>`<input type="checkb
 document.addEventListener('click',e=>{const n=e.target.closest('[data-need]');if(n){document.querySelectorAll('#chips input').forEach(c=>{if(c.value===n.dataset.need)c.checked=true})}const a=e.target.closest('[data-plan]');if(a){const s=document.getElementById('f-plan');[...s.options].forEach(o=>{if(o.text===a.dataset.plan)s.value=o.text})}});
 
 const form=document.getElementById('form'),note=document.getElementById('note');
-form.addEventListener('submit',e=>{
+const FORM_KEY='3fd96afa-57ac-4fd6-a188-dbe53763e79a';
+form.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
   if(!v('f-name')||!/^\S+@\S+\.\S+$/.test(v('f-email'))){note.textContent='Please add your name and a valid email.';return}
   const sel=[...document.querySelectorAll('#chips input:checked')].map(x=>x.value).join(', ')||'—';
-  const body=`Name: ${v('f-name')}\nBrand: ${v('f-brand')||'—'}\nEmail: ${v('f-email')}\nServices: ${sel}\nPartnership: ${v('f-plan')}\nWorkload: ${v('f-load')}\n\n${v('f-msg')}`;
-  const url='mailto:nocetevalerie01@gmail.com?subject='+encodeURIComponent('New inquiry — '+(v('f-brand')||v('f-name')))+'&body='+encodeURIComponent(body);
-  note.textContent='Opening your email app with the inquiry filled in. If nothing opens, email nocetevalerie01@gmail.com directly.';
-  location.href=url;
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';note.textContent='';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:FORM_KEY,subject:'New VAL. inquiry — '+(v('f-brand')||v('f-name')),from_name:'VAL. website',replyto:v('f-email'),
+        Name:v('f-name'),Brand:v('f-brand')||'—',Email:v('f-email'),Services:sel,Partnership:v('f-plan'),Workload:v('f-load'),Message:v('f-msg')||'—'})});
+    const d=await r.json();
+    if(!d.success)throw 0;
+    form.reset();btn.textContent='Sent ✓';note.textContent="Thank you! Your inquiry is on its way — I'll reply personally within 1–2 working days.";
+  }catch(err){
+    btn.disabled=false;btn.textContent='Send inquiry';
+    note.textContent='Something went wrong. Please email nocetevalerie01@gmail.com or message me on WhatsApp.';
+  }
 });
 
 /* hero: muted looping clips, only when on screen; falls back to the frame design */
